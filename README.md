@@ -65,6 +65,16 @@ v3/
 - **الألوان والخطوط** في `@theme` بأول `src/index.css` (`--color-accent` = البرتقالي، `--color-ink` = خلفية الصفحة).
 - **الفورم** mailto فقط — مفيش سيرفر.
 
+## التحليلات (Analytics)
+
+مفعّل في `index.html` جوه `<head>`:
+
+- **Google Analytics 4** — Measurement ID: `G-0PG2CPFF3X` (Stream: Portfolio Website)
+- **Microsoft Clarity** — Project ID: `101q7ieqdtk` (Project: Mohamed Adel Portfolio)
+
+كلهم شغل خلفي (`async`) — مفيش أي عنصر مرئي على الصفحة ومش بيأثروا على الأداء.
+لو حابب تغيّرهم أو تشيلهم، شيل بلوكات `<!-- Google Analytics 4 -->` و `<!-- Microsoft Clarity -->` من `index.html`.
+
 ## الأداء (مهم)
 
 الصفحة مضبوطة عشان الـ scroll يفضل 60fps حتى على الأجهزة الضعيفة:
