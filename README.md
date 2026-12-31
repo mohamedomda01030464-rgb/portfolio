@@ -65,6 +65,17 @@ v3/
 - **الألوان والخطوط** في `@theme` بأول `src/index.css` (`--color-accent` = البرتقالي، `--color-ink` = خلفية الصفحة).
 - **الفورم** mailto فقط — مفيش سيرفر.
 
+## النشر (GitHub Pages)
+
+الموقع منشور مجانًا على GitHub Pages:
+
+- **الرابط:** https://mohamedomda01030464-rgb.github.io/portfolio/
+- **الريبو:** https://github.com/mohamedomda01030464-rgb/portfolio (Public)
+- **`main`**: الكود المصدري — **`gh-pages`**: نسخة `dist` المبنية (اللي GitHub Pages بيقدمها)
+- `vite.config.js` فيه `base: "/portfolio/"` — لازم يفضل كده طول ما الريبو اسمه `portfolio`.
+
+للتحديث بعد أي تعديل: `npm run build` ثم ارفع محتوى `dist/` (مع ملف `.nojekyll`) على فرع `gh-pages`.
+
 ## ملاحظات تقنية
 
 - Tailwind v4 بدون `tailwind.config.js` — الثيم كله في `@theme` جوه `index.css`.
