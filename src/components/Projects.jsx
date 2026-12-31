@@ -10,8 +10,6 @@ export default function Projects() {
   return (
     <section id="projects" className="relative scroll-mt-24 overflow-hidden py-24 sm:py-32">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="orb parallax -left-24 top-40 h-96 w-96 bg-violet/25" style={{ "--speed": -0.06 }} />
-        <div className="orb parallax -right-28 bottom-32 h-96 w-96 bg-accent/22" style={{ "--speed": 0.05 }} />
       </div>
 
       <div className="relative mx-auto w-full max-w-[1200px] px-5 sm:px-8">
@@ -35,7 +33,7 @@ export default function Projects() {
                 as="article"
                 key={project.id}
                 delay={index * 40}
-                className="group overflow-hidden rounded-[32px] border border-white/[0.08] bg-panel/80 backdrop-blur-xl transition-all duration-300 hover:border-white/[0.2] hover:shadow-[0_40px_90px_-40px_rgba(0,0,0,0.9)]"
+                className="group overflow-hidden rounded-[32px] border border-white/[0.08] bg-panel transition-all duration-200 hover:border-white/[0.2] hover:shadow-[0_40px_90px_-40px_rgba(0,0,0,0.9)]"
               >
                 <div className="grid lg:grid-cols-12">
                   {/* Visual panel */}

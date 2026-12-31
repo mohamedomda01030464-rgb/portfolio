@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 
 /**
- * Wraps content and fades it in when it first enters the viewport.
- * Falls back to visible immediately when motion is reduced.
+ * Fades content in the first time it enters the viewport.
+ * Light by design: opacity + a 14px translate for 0.45s, and it fires as soon
+ * as any pixel of the element becomes visible (threshold 0).
  */
 export default function Reveal({
   as: Tag = "div",
@@ -34,7 +35,7 @@ export default function Reveal({
           }
         });
       },
-      { threshold: 0.08, rootMargin: "0px 0px -6% 0px" }
+      { threshold: 0 }
     );
 
     observer.observe(el);

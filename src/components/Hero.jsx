@@ -16,15 +16,13 @@ export default function Hero() {
       {/* local background layers (site blobs live in <Background />) */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="bg-grid absolute inset-0" />
-        <div className="orb parallax -left-24 top-24 h-72 w-72 bg-accent/40" style={{ "--speed": -0.09 }} />
-        <div className="orb parallax right-10 top-1/2 h-80 w-80 bg-violet/40" style={{ "--speed": 0.07 }} />
       </div>
 
       <div className="relative mx-auto grid w-full max-w-[1200px] items-center gap-14 px-5 pb-16 pt-28 sm:px-8 sm:pt-32 lg:grid-cols-12 lg:gap-6 lg:pb-20 lg:pt-36">
         {/* copy */}
         <div className="lg:col-span-7">
           <Reveal>
-            <p className="inline-flex items-center gap-2.5 rounded-full border border-white/[0.1] bg-white/[0.035] py-1.5 pl-2.5 pr-4 font-mono text-[11px] tracking-wide text-zinc-200 backdrop-blur">
+            <p className="inline-flex items-center gap-2.5 rounded-full border border-white/[0.1] bg-white/[0.035] py-1.5 pl-2.5 pr-4 font-mono text-[11px] tracking-wide text-zinc-200">
               <span className="relative flex h-2 w-2" aria-hidden="true">
                 <span className="pulse-dot absolute inline-flex h-full w-full rounded-full bg-emerald-400" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
@@ -33,7 +31,7 @@ export default function Hero() {
             </p>
           </Reveal>
 
-          <Reveal delay={60}>
+          <Reveal delay={40}>
             <h1 className="mt-7 font-display text-[clamp(3.7rem,9.4vw,7.4rem)] font-extrabold leading-[0.86] tracking-[-0.05em] text-white">
               <span className="block">Mohamed</span>
               <span className="block">
@@ -43,7 +41,7 @@ export default function Hero() {
             </h1>
           </Reveal>
 
-          <Reveal delay={120}>
+          <Reveal delay={70}>
             <p className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-2 text-[17px] font-medium text-zinc-200 sm:text-xl">
               <span>Front-end developer</span>
               <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
@@ -51,7 +49,7 @@ export default function Hero() {
             </p>
           </Reveal>
 
-          <Reveal delay={170}>
+          <Reveal delay={100}>
             <p className="mt-4 max-w-[54ch] text-[15.5px] leading-[1.8] text-zinc-400">
               Computer Science student at Cairo University. I build responsive interfaces
               with HTML, CSS and JavaScript, and I have practical training in web
@@ -59,7 +57,7 @@ export default function Hero() {
             </p>
           </Reveal>
 
-          <Reveal delay={230}>
+          <Reveal delay={130}>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
                 href="#projects"
@@ -70,7 +68,7 @@ export default function Hero() {
               </a>
               <a
                 href="#contact"
-                className="inline-flex items-center gap-2 rounded-full border border-white/[0.14] bg-white/[0.03] px-6 py-3.5 text-sm font-semibold text-zinc-100 backdrop-blur transition-colors duration-300 hover:border-white/30 hover:bg-white/[0.07]"
+                className="inline-flex items-center gap-2 rounded-full border border-white/[0.14] bg-white/[0.03] px-6 py-3.5 text-sm font-semibold text-zinc-100 transition-colors duration-300 hover:border-white/30 hover:bg-white/[0.07]"
               >
                 Contact me
               </a>
@@ -93,10 +91,10 @@ export default function Hero() {
 
         {/* ID card */}
         <div className="lg:col-span-5">
-          <Reveal delay={200} className="relative mx-auto w-full max-w-[330px] sm:max-w-[360px]">
+          <Reveal delay={110} className="relative mx-auto w-full max-w-[330px] sm:max-w-[360px]">
             <div
               aria-hidden="true"
-              className="absolute -inset-7 rounded-[48px] bg-gradient-to-br from-accent/35 via-rose/20 to-violet/35 blur-3xl"
+              className="absolute -inset-10 rounded-[56px] bg-[radial-gradient(closest-side,rgba(255,106,61,0.34),rgba(255,92,122,0.2)_48%,rgba(139,107,255,0.24)_76%,transparent)]"
             />
 
             <figure className="relative rotate-[1.5deg] rounded-[30px] bg-white p-2.5 text-zinc-950 shadow-[0_50px_100px_-36px_rgba(0,0,0,0.9)] transition-transform duration-500 hover:rotate-0">
@@ -140,7 +138,7 @@ export default function Hero() {
             </figure>
 
             {/* eWPT chip */}
-            <div className="floaty absolute -right-2 top-9 flex items-center gap-2.5 rounded-2xl border border-white/[0.12] bg-ink/85 py-2.5 pl-2.5 pr-4 shadow-2xl shadow-black/60 backdrop-blur-xl sm:-right-6">
+            <div className="floaty absolute -right-2 top-9 flex items-center gap-2.5 rounded-2xl border border-white/[0.12] bg-[#141320] py-2.5 pl-2.5 pr-4 shadow-2xl shadow-black/60 sm:-right-6">
               <span
                 aria-hidden="true"
                 className="grid h-9 w-9 place-items-center rounded-xl bg-accent/15 text-accent"
@@ -158,7 +156,7 @@ export default function Hero() {
             </div>
 
             {/* rotating badge */}
-            <div className="floaty-late absolute -bottom-7 -left-3 grid h-[118px] w-[118px] place-items-center rounded-full border border-white/[0.12] bg-ink/90 shadow-2xl shadow-black/60 backdrop-blur-xl sm:-left-8">
+            <div className="floaty-late absolute -bottom-7 -left-3 grid h-[118px] w-[118px] place-items-center rounded-full border border-white/[0.12] bg-[#100f1c] shadow-2xl shadow-black/60 sm:-left-8">
               <svg viewBox="0 0 100 100" className="spin-slow absolute inset-0 h-full w-full p-1.5" aria-hidden="true">
                 <defs>
                   <path

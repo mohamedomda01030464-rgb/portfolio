@@ -39,7 +39,7 @@
 
   ::selection {
     background: var(--color-accent);
-    color: #0d0c16;
+    color: var(--color-ink);
   }
 
   :focus-visible {
@@ -78,11 +78,11 @@
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  opacity: 0.05;
+  opacity: 0.045;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
 }
 
-/* Mouse-following spotlight for cards */
+/* Mouse-following spotlight for cards (hover only) */
 .spot {
   background-image: radial-gradient(
     440px circle at var(--mx, 50%) var(--my, 50%),
@@ -93,148 +93,50 @@
 }
 
 /* ==========================================================================
-   SITE BACKGROUND — living gradient canvas
+   SITE BACKGROUND — static layered gradients.
+   No `filter: blur()`, no animated blur, no backdrop-filter → scrolling stays
+   on the compositor and costs almost nothing.
    ========================================================================== */
 .site-bg {
   position: fixed;
   inset: 0;
   z-index: 0;
-  overflow: hidden;
   pointer-events: none;
   background:
-    radial-gradient(110% 70% at 50% -6%, #251a44 0%, transparent 62%),
-    radial-gradient(90% 60% at 100% 30%, #1a1530 0%, transparent 60%),
-    radial-gradient(90% 60% at 0% 75%, #1d1228 0%, transparent 60%),
-    linear-gradient(180deg, #14112a 0%, #100e1e 42%, #0d0c16 100%);
-}
-
-.bg-blob {
-  position: absolute;
-  will-change: transform;
-}
-
-.bg-blob__inner {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  filter: blur(130px);
-}
-
-.bg-blob--a {
-  top: -330px;
-  left: -180px;
-  width: 760px;
-  height: 760px;
-}
-.bg-blob--a .bg-blob__inner {
-  background: radial-gradient(circle, rgba(255, 106, 61, 0.42), transparent 62%);
-  animation: blob-a 22s ease-in-out infinite alternate;
-}
-
-.bg-blob--b {
-  top: 22vh;
-  right: -280px;
-  width: 720px;
-  height: 720px;
-}
-.bg-blob--b .bg-blob__inner {
-  background: radial-gradient(circle, rgba(139, 107, 255, 0.44), transparent 62%);
-  animation: blob-b 26s ease-in-out infinite alternate;
-}
-
-.bg-blob--c {
-  bottom: -340px;
-  left: 28%;
-  width: 760px;
-  height: 760px;
-}
-.bg-blob--c .bg-blob__inner {
-  background: radial-gradient(circle, rgba(255, 92, 122, 0.3), transparent 62%);
-  animation: blob-c 30s ease-in-out infinite alternate;
-}
-
-@keyframes blob-a {
-  to {
-    transform: translate(120px, 90px) scale(1.12);
-  }
-}
-@keyframes blob-b {
-  to {
-    transform: translate(-100px, 110px) scale(1.08);
-  }
-}
-@keyframes blob-c {
-  to {
-    transform: translate(90px, -110px) scale(0.92);
-  }
-}
-
-/* Floating cursor glow (desktop) */
-.cursor-glow {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 0;
-  width: 640px;
-  height: 640px;
-  margin: -320px 0 0 -320px;
-  border-radius: 50%;
-  pointer-events: none;
-  background: radial-gradient(circle, rgba(255, 138, 92, 0.16), rgba(139, 107, 255, 0.08) 42%, transparent 68%);
-  filter: blur(10px);
-  opacity: 0;
-  transition: opacity 0.6s ease;
-  will-change: transform;
-}
-.cursor-glow.on {
-  opacity: 1;
-}
-
-/* Decorative section orbs (sit inside sections) */
-.orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(110px);
-  pointer-events: none;
-}
-
-/* Scroll-linked parallax: --sy is the page scroll in px (set by <Background />) */
-.parallax {
-  transform: translate3d(0, calc(var(--sy, 0) * var(--speed, -0.06) * 1px), 0);
-  will-change: transform;
+    radial-gradient(900px 640px at 2% -8%, rgba(255, 106, 61, 0.24), transparent 62%),
+    radial-gradient(880px 640px at 101% 22%, rgba(139, 107, 255, 0.34), transparent 64%),
+    radial-gradient(800px 600px at 24% 104%, rgba(255, 92, 122, 0.16), transparent 62%),
+    radial-gradient(700px 520px at 88% 92%, rgba(56, 214, 224, 0.1), transparent 62%),
+    linear-gradient(180deg, #16132e 0%, #110f21 40%, #0d0c16 100%);
 }
 
 /* ==========================================================================
-   SCROLL REVEAL
+   SCROLL REVEAL — fast and light: opacity + 14px translate, 0.45s, no blur
    ========================================================================== */
 .reveal {
   opacity: 0;
-  transform: translateY(34px) scale(0.985);
-  filter: blur(6px);
+  transform: translateY(14px);
   transition:
-    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1) var(--rv-delay, 0ms),
-    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) var(--rv-delay, 0ms),
-    filter 0.85s cubic-bezier(0.22, 1, 0.36, 1) var(--rv-delay, 0ms);
-  will-change: opacity, transform;
+    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1) var(--rv-delay, 0ms),
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) var(--rv-delay, 0ms);
 }
 .reveal.is-in {
   opacity: 1;
   transform: none;
-  filter: none;
 }
 
 /* Gradient bar that grows when its reveal parent enters the viewport */
 .bar-grow {
   transform: scaleX(0);
   transform-origin: left center;
-  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
 }
 .reveal.is-in .bar-grow {
   transform: scaleX(1);
 }
 
 /* ==========================================================================
-   Animations
+   Animations (all transform/opacity → compositor friendly)
    ========================================================================== */
 @keyframes marquee {
   from {
@@ -257,7 +159,7 @@
   }
 }
 .spin-slow {
-  animation: spin-slow 24s linear infinite;
+  animation: spin-slow 26s linear infinite;
 }
 
 @keyframes floaty {
@@ -266,7 +168,7 @@
     transform: translateY(0);
   }
   50% {
-    transform: translateY(-9px);
+    transform: translateY(-7px);
   }
 }
 .floaty {
@@ -308,16 +210,6 @@
   animation: scroll-cue 1.8s ease-in-out infinite;
 }
 
-@keyframes gradient-pan {
-  to {
-    background-position: 200% center;
-  }
-}
-.animate-gradient {
-  background-size: 200% auto;
-  animation: gradient-pan 5s linear infinite;
-}
-
 /* ==========================================================================
    Toast
    ========================================================================== */
@@ -331,8 +223,8 @@
   opacity: 0;
   pointer-events: none;
   transition:
-    opacity 0.3s ease,
-    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.25s ease,
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .toast.on {
   opacity: 1;
@@ -340,7 +232,7 @@
 }
 
 /* ==========================================================================
-   Project visual panels
+   Project visual panels (static gradients only)
    ========================================================================== */
 .pv {
   position: relative;
@@ -443,8 +335,10 @@
   .reveal {
     opacity: 1 !important;
     transform: none !important;
-    filter: none !important;
     transition: none !important;
+  }
+  .bar-grow {
+    transform: none !important;
   }
   *,
   *::before,
@@ -452,14 +346,5 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-  }
-  .cursor-glow {
-    display: none;
-  }
-  .parallax {
-    transform: none !important;
-  }
-  .bar-grow {
-    transform: none !important;
   }
 }

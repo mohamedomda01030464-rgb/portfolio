@@ -8,8 +8,6 @@ export default function Skills() {
   return (
     <section id="skills" className="relative scroll-mt-24 overflow-hidden py-24 sm:py-32">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="orb parallax -right-24 top-16 h-80 w-80 bg-rose/25" style={{ "--speed": -0.05 }} />
-        <div className="orb parallax -left-24 bottom-4 h-80 w-96 bg-accent/20" style={{ "--speed": 0.07 }} />
       </div>
 
       <div className="relative mx-auto w-full max-w-[1200px] px-5 sm:px-8">
@@ -30,10 +28,10 @@ export default function Skills() {
             return (
               <Reveal
                 key={group.index}
-                delay={index * 90}
+                delay={index * 50}
                 onMouseMove={spotMove}
                 style={{ "--spot": group.tone }}
-                className="spot group relative flex min-w-0 flex-col overflow-hidden rounded-3xl border border-white/[0.08] bg-panel/70 p-6 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1.5 hover:border-white/[0.2] hover:shadow-[0_34px_70px_-34px_rgba(0,0,0,0.85)] sm:p-7"
+                className="spot group relative flex min-w-0 flex-col overflow-hidden rounded-3xl border border-white/[0.08] bg-panel p-6 transition-all duration-200 hover:-translate-y-1.5 hover:border-white/[0.2] hover:shadow-[0_34px_70px_-34px_rgba(0,0,0,0.85)] sm:p-7"
               >
                 <span
                   aria-hidden="true"

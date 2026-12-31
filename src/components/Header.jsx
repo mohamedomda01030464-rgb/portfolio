@@ -38,7 +38,7 @@ export default function Header() {
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
           scrolled || open
-            ? "border-b border-white/[0.07] bg-ink/85 backdrop-blur-xl"
+            ? "border-b border-white/[0.07] bg-[#0d0c16]/95"
             : "border-b border-transparent"
         }`}
       >
@@ -61,7 +61,7 @@ export default function Header() {
 
           <nav
             aria-label="Primary"
-            className="hidden items-center gap-0.5 rounded-full border border-white/[0.08] bg-white/[0.025] p-1 backdrop-blur md:flex"
+            className="hidden items-center gap-0.5 rounded-full border border-white/[0.08] bg-white/[0.025] p-1 md:flex"
           >
             {DESKTOP_LINKS.map((link) => (
               <a
@@ -114,7 +114,7 @@ export default function Header() {
 
         <div
           id="mobile-nav"
-          className={`absolute inset-x-0 top-[76px] origin-top border-b border-white/[0.08] bg-ink/95 backdrop-blur-xl transition-all duration-300 md:hidden ${
+          className={`absolute inset-x-0 top-[76px] origin-top border-b border-white/[0.08] bg-[#0d0c16] transition-all duration-200 md:hidden ${
             open
               ? "visible translate-y-0 opacity-100"
               : "invisible -translate-y-2 opacity-0"
@@ -148,7 +148,7 @@ export default function Header() {
         <div
           aria-hidden="true"
           onClick={() => setOpen(false)}
-          className="fixed inset-0 top-[76px] z-40 bg-black/60 backdrop-blur-[2px] md:hidden"
+          className="fixed inset-0 top-[76px] z-40 bg-black/65 md:hidden"
         />
       ) : null}
     </>

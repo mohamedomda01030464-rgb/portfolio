@@ -8,8 +8,6 @@ export default function About() {
   return (
     <section id="about" className="relative scroll-mt-24 overflow-hidden py-24 sm:py-32">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="orb parallax -left-28 top-24 h-80 w-80 bg-accent/25" style={{ "--speed": -0.08 }} />
-        <div className="orb parallax -right-24 bottom-10 h-96 w-96 bg-violet/30" style={{ "--speed": 0.05 }} />
       </div>
 
       <div className="relative mx-auto w-full max-w-[1200px] px-5 sm:px-8">
@@ -29,7 +27,7 @@ export default function About() {
           <div className="min-w-0 lg:col-span-7">
             <div className="space-y-5">
               {ABOUT_PARAGRAPHS.map((paragraph, index) => (
-                <Reveal key={index} delay={index * 80}>
+                <Reveal key={index} delay={index * 50}>
                   <p className="max-w-[62ch] text-[16px] leading-[1.85] text-zinc-300/90">
                     {paragraph}
                   </p>
@@ -37,7 +35,7 @@ export default function About() {
               ))}
             </div>
 
-            <Reveal delay={160}>
+            <Reveal delay={90}>
               <dl className="mt-9 grid gap-px overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.08] sm:grid-cols-2">
                 {DETAILS.map((detail) => (
                   <div key={detail.label} className="min-w-0 bg-ink p-5">
@@ -76,8 +74,8 @@ export default function About() {
               {STATS.map((stat, index) => (
                 <Reveal
                   key={stat.label}
-                  delay={index * 70}
-                  className="spot rounded-2xl border border-white/[0.08] bg-panel/70 p-5 backdrop-blur-xl transition-colors duration-300 hover:border-accent/40 sm:p-6"
+                  delay={index * 40}
+                  className="spot rounded-2xl border border-white/[0.08] bg-panel p-5 transition-colors duration-300 hover:border-accent/40 sm:p-6"
                   onMouseMove={spotMove}
                 >
                   <p className="font-display text-[2.4rem] font-bold leading-none tracking-[-0.03em] text-gradient">
@@ -89,8 +87,8 @@ export default function About() {
             </div>
 
             <Reveal
-              delay={200}
-              className="spot mt-3 flex items-start gap-4 rounded-2xl border border-white/[0.08] bg-panel/70 p-5 backdrop-blur-xl sm:p-6"
+              delay={110}
+              className="spot mt-3 flex items-start gap-4 rounded-2xl border border-white/[0.08] bg-panel p-5 sm:p-6"
               onMouseMove={spotMove}
             >
               <span

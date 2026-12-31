@@ -15,7 +15,6 @@ export default function App() {
   return (
     <ToastProvider>
       <Background />
-      <div className="noise-overlay" aria-hidden="true" />
       <ScrollProgress />
       <a
         href="#main"

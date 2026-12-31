@@ -10,7 +10,7 @@ export default function SectionHeading({ index, label, title, lead }) {
           {label}
         </p>
       </Reveal>
-      <Reveal delay={70}>
+      <Reveal delay={40}>
         <h2 className="mt-5 text-balance font-display text-[clamp(2.1rem,4.7vw,3.5rem)] font-bold leading-[1.02] tracking-[-0.03em] text-white">
           {title}
         </h2>
@@ -20,7 +20,7 @@ export default function SectionHeading({ index, label, title, lead }) {
         />
       </Reveal>
       {lead ? (
-        <Reveal delay={130}>
+        <Reveal delay={70}>
           <p className="mt-4 max-w-xl text-[15.5px] leading-relaxed text-zinc-400">{lead}</p>
         </Reveal>
       ) : null}

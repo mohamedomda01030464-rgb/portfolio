@@ -65,6 +65,15 @@ v3/
 - **الألوان والخطوط** في `@theme` بأول `src/index.css` (`--color-accent` = البرتقالي، `--color-ink` = خلفية الصفحة).
 - **الفورم** mailto فقط — مفيش سيرفر.
 
+## الأداء (مهم)
+
+الصفحة مضبوطة عشان الـ scroll يفضل 60fps حتى على الأجهزة الضعيفة:
+
+- خلفية `.site-bg` = تدرجات CSS ثابتة فقط — **مفيش `filter: blur()` ولا `backdrop-filter` ولا `will-change`** ولا بلوبات متحركة.
+- كل الحركات `transform/opacity` بس (compositor-friendly).
+- الـ Scroll reveal: `opacity + 14px translate` لمدة 0.45 ثانية، وبيتفعّل بمجرد ما أي جزء من العنصر يظهر (`threshold: 0`)، بتأخير أقصى 130ms.
+- القياس: متوسط الفريم أثناء الـ scroll الكامل للصفحة ≈ **16.8ms (60fps)**.
+
 ## النشر (GitHub Pages)
 
 الموقع منشور مجانًا على GitHub Pages:

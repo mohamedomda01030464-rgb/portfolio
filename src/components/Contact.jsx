@@ -53,8 +53,6 @@ export default function Contact() {
   return (
     <section id="contact" className="relative scroll-mt-24 overflow-hidden py-24 sm:py-32">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="orb parallax -left-24 top-20 h-96 w-96 bg-accent/25" style={{ "--speed": -0.07 }} />
-        <div className="orb parallax -right-24 bottom-0 h-96 w-96 bg-violet/30" style={{ "--speed": 0.06 }} />
       </div>
 
       <div className="relative mx-auto grid w-full max-w-[1200px] gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12">
@@ -71,8 +69,8 @@ export default function Contact() {
             lead="For internships, freelance work or collaboration, send an email or fill in the form. I will get back to you as soon as I can."
           />
 
-          <Reveal delay={120} className="mt-9">
-            <div className="rounded-2xl border border-white/[0.08] bg-panel/70 p-4 backdrop-blur-xl sm:p-5">
+          <Reveal delay={50} className="mt-9">
+            <div className="rounded-2xl border border-white/[0.08] bg-panel p-4 sm:p-5">
               <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-accent">
                 Email
               </p>
@@ -88,8 +86,8 @@ export default function Contact() {
             </div>
           </Reveal>
 
-          <Reveal delay={180} className="mt-3 grid gap-3 sm:grid-cols-2">
-            <div className="flex min-w-0 items-center gap-3 rounded-2xl border border-white/[0.08] bg-panel/70 p-4 backdrop-blur-xl">
+          <Reveal delay={70} className="mt-3 grid gap-3 sm:grid-cols-2">
+            <div className="flex min-w-0 items-center gap-3 rounded-2xl border border-white/[0.08] bg-panel p-4">
               <span
                 aria-hidden="true"
                 className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-white/[0.1] bg-white/[0.03] text-accent"
@@ -105,7 +103,7 @@ export default function Contact() {
                 </p>
               </div>
             </div>
-            <div className="flex min-w-0 items-center gap-3 rounded-2xl border border-white/[0.08] bg-panel/70 p-4 backdrop-blur-xl">
+            <div className="flex min-w-0 items-center gap-3 rounded-2xl border border-white/[0.08] bg-panel p-4">
               <span
                 aria-hidden="true"
                 className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-white/[0.1] bg-white/[0.03] text-accent"
@@ -124,12 +122,12 @@ export default function Contact() {
           </Reveal>
 
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
-            <Reveal delay={220}>
+            <Reveal delay={80}>
               <a
                 href={PROFILE.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                className="group flex min-w-0 items-center gap-3 rounded-2xl border border-white/[0.08] bg-panel/70 p-4 backdrop-blur-xl transition-colors duration-200 hover:border-accent/45 hover:bg-accent/[0.06]"
+                className="group flex min-w-0 items-center gap-3 rounded-2xl border border-white/[0.08] bg-panel p-4 transition-colors duration-200 hover:border-accent/45 hover:bg-accent/[0.06]"
               >
                 <LinkedIn className="h-[18px] w-[18px] shrink-0 text-zinc-400 transition-colors group-hover:text-accent" />
                 <span className="min-w-0 flex-1">
@@ -141,12 +139,12 @@ export default function Contact() {
                 <ArrowUpRight className="h-4 w-4 shrink-0 text-zinc-500 transition-colors group-hover:text-accent" />
               </a>
             </Reveal>
-            <Reveal delay={280}>
+            <Reveal delay={90}>
               <a
                 href={PROFILE.github}
                 target="_blank"
                 rel="noreferrer"
-                className="group flex min-w-0 items-center gap-3 rounded-2xl border border-white/[0.08] bg-panel/70 p-4 backdrop-blur-xl transition-colors duration-200 hover:border-accent/45 hover:bg-accent/[0.06]"
+                className="group flex min-w-0 items-center gap-3 rounded-2xl border border-white/[0.08] bg-panel p-4 transition-colors duration-200 hover:border-accent/45 hover:bg-accent/[0.06]"
               >
                 <GitHub className="h-[18px] w-[18px] shrink-0 text-zinc-400 transition-colors group-hover:text-accent" />
                 <span className="min-w-0 flex-1">
@@ -162,10 +160,10 @@ export default function Contact() {
         </div>
 
         {/* Right — form */}
-        <Reveal delay={160} className="min-w-0 lg:col-span-7">
+        <Reveal delay={70} className="min-w-0 lg:col-span-7">
           <form
             onSubmit={handleSubmit}
-            className="relative overflow-hidden rounded-[28px] border border-white/[0.08] bg-panel/80 p-6 backdrop-blur-xl sm:p-9"
+            className="relative overflow-hidden rounded-[28px] border border-white/[0.08] bg-panel p-6 sm:p-9"
           >
             <div
               aria-hidden="true"

@@ -10,8 +10,6 @@ export default function Certifications() {
   return (
     <section id="certifications" className="relative scroll-mt-24 overflow-hidden py-24 sm:py-32">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="orb parallax -right-24 top-24 h-80 w-80 bg-cyan/20" style={{ "--speed": -0.06 }} />
-        <div className="orb parallax -left-28 bottom-16 h-96 w-96 bg-rose/22" style={{ "--speed": 0.05 }} />
       </div>
 
       <div className="relative mx-auto w-full max-w-[1200px] px-5 sm:px-8">
@@ -33,7 +31,7 @@ export default function Certifications() {
               <Reveal
                 as="article"
                 key={cert.title}
-                delay={index * 70}
+                delay={index * 50}
                 className="grid gap-6 border-b border-white/[0.08] py-9 lg:grid-cols-12 lg:gap-8"
               >
                 {/* issuer + date */}
@@ -87,7 +85,7 @@ export default function Certifications() {
                 {/* credential / grade */}
                 <div className="min-w-0 lg:col-span-3 lg:flex lg:justify-end">
                   {cert.credentialId ? (
-                    <div className="flex h-fit max-w-full items-center gap-2.5 rounded-2xl border border-white/[0.08] bg-panel/70 p-2 pl-3.5 backdrop-blur-xl">
+                    <div className="flex h-fit max-w-full items-center gap-2.5 rounded-2xl border border-white/[0.08] bg-panel p-2 pl-3.5">
                       <div className="min-w-0">
                         <p className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-zinc-500">
                           Credential ID
